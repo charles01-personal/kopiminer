@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KopiMiner - The Easiest Way to Mine Crypto From Home in Malaysia</title>
+    <meta name="description" content="Malaysia's home for crypto mining hardware. Silent, plug-and-play Dogecoin miners starting from RM 1,300. Local support, local warranty. Ships April 2026.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav">
+    <div class="container nav-inner">
+        <a href="#" class="logo">Kopi<span>Miner</span></a>
+        <div class="nav-links">
+            <a href="#products" class="nav-link">Products</a>
+            <a href="#lottery" class="nav-link">Calculator</a>
+            <a href="#learn" class="nav-link">Learn</a>
+            <a href="#faq" class="nav-link">FAQ</a>
+            <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-badge">Ships April 2026 &middot; Malaysian-owned &middot; Local Support</div>
+        <h1>Your RM 0.001 Lottery Ticket.<br>Every Minute. Forever.</h1>
+        <p class="hero-sub">Solo mine Dogecoin from home in Malaysia. Silent, plug-and-play, uses less power than a ceiling fan. Every block you find = <strong>10,000 DOGE</strong>.</p>
+        <div class="hero-actions">
+            <a href="#waitlist" class="btn btn-primary">Join the Waitlist</a>
+            <a href="#lottery" class="btn btn-secondary">See the Math</a>
+        </div>
+        <div class="hero-live">
+            <div class="live-stat">
+                <span class="live-label">DOGE Price</span>
+                <span class="live-value" id="doge-price">--</span>
+            </div>
+            <div class="live-stat">
+                <span class="live-label">Block Reward Value</span>
+                <span class="live-value" id="block-reward-value">--</span>
+            </div>
+            <div class="live-stat">
+                <span class="live-label">Network Hashrate</span>
+                <span class="live-value" id="network-hashrate">--</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Lottery Comparison -->
+<section class="lottery" id="lottery">
+    <div class="container">
+        <h2>Better Value Than Your Weekly 4D</h2>
+        <p class="section-sub">Malaysians spend over RM 25 billion on lottery every year. Here's how Dogecoin solo mining compares to a 4D ticket.</p>
+
+        <div class="model-selector">
+            <button class="model-btn active" data-model="dc02">DC02</button>
+            <button class="model-btn" data-model="dc04">DC04</button>
+            <button class="model-btn" data-model="dc06">DC06</button>
+            <button class="model-btn" data-model="dc08">DC08</button>
+        </div>
+
+        <div class="comparison-table">
+            <div class="comp-col comp-lottery">
+                <div class="comp-header">
+                    <h3>Malaysia 4D Lottery</h3>
+                </div>
+                <div class="comp-row">
+                    <span class="comp-label">Cost per draw</span>
+                    <span class="comp-value">RM 1.00</span>
+                </div>
+                <div class="comp-row">
+                    <span class="comp-label">Win probability</span>
+                    <span class="comp-value">1 in 10,000</span>
+                </div>
+                <div class="comp-row">
+                    <span class="comp-label">First prize</span>
+                    <span class="comp-value">RM 2,500</span>
+                </div>
+                <div class="comp-row">
+                    <span class="comp-label">Draws per year</span>
+                    <span class="comp-value">156 (3x/week)</span>
+                </div>
+                <div class="comp-row">
+                    <span class="comp-label">Yearly spend</span>
+                    <span class="comp-value">RM 156</span>
+                </div>
+                <div class="comp-row">
+                    <span class="comp-label">After losing</span>
+                    <span class="comp-value negative">Ticket gone forever</span>
+                </div>
+            </div>
+
+            <div class="comp-vs">VS</div>
+
+            <div class="comp-col comp-miner">
+                <div class="comp-header">
+                    <h3>Dogecoin Solo Mining &middot; <span id="comp-model-name">DC02</span></h3>
+                </div>
+                <div class="comp-row">
+                    <span class="comp-label">Cost per "draw" (1 block = 1 min)</span>
+                    <span class="comp-value" id="comp-cost-per-block">--</span>
+                </div>
+                <div class="comp-row">
+                    <span class="comp-label">Win probability (per block)</span>
+                    <span class="comp-value" id="comp-win-prob">--</span>
+                </div>
+                <div class="comp-row">
+                    <span class="comp-label">Block reward</span>
+                    <span class="comp-value positive" id="comp-reward">--</span>
+                </div>
+                <div class="comp-row">
+                    <span class="comp-label">Draws per year</span>
+                    <span class="comp-value positive">525,600</span>
+                </div>
+                <div class="comp-row">
+                    <span class="comp-label">Yearly electricity cost</span>
+                    <span class="comp-value" id="comp-yearly-cost">--</span>
+                </div>
+                <div class="comp-row">
+                    <span class="comp-label">After losing</span>
+                    <span class="comp-value positive">Miner keeps running forever</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="lottery-summary" id="lottery-summary">
+            <!-- Filled by JS -->
+        </div>
+
+        <div class="pool-note">
+            <h4>Not feeling lucky? Earn steady DOGE instead.</h4>
+            <p>Connect to an FPPS pool and earn a small, consistent amount of DOGE every single day. Same miner, your choice. Solo mine for the big jackpot, or pool mine for steady daily income. Switch anytime.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Products -->
+<section class="products" id="products">
+    <div class="container">
+        <h2>Pick Your Miner</h2>
+        <p class="section-sub">All models: silent operation, WiFi built-in, CE &amp; FCC certified. Plug in, connect, start mining in 5 minutes.</p>
+
+        <div class="product-grid">
+            <div class="product-card">
+                <img class="product-img" src="https://www.hammerminer.com/img/banner-1.jpg" alt="Hammer DC02 Dogecoin Miner">
+                <div class="product-tag">Entry Level</div>
+                <h3>Hammer DC02</h3>
+                <div class="product-hashrate">105 MH/s</div>
+                <ul class="product-spec-list">
+                    <li><span class="spec-label">Algorithm</span><span class="spec-value">Scrypt (DOGE/LTC)</span></li>
+                    <li><span class="spec-label">Power</span><span class="spec-value">38W</span></li>
+                    <li><span class="spec-label">Connectivity</span><span class="spec-value">WiFi</span></li>
+                    <li><span class="spec-label">Noise</span><span class="spec-value">Silent</span></li>
+                    <li><span class="spec-label">Certification</span><span class="spec-value">CE &amp; FCC</span></li>
+                    <li><span class="spec-label">Electricity</span><span class="spec-value">~RM 9/mo</span></li>
+                </ul>
+                <div class="product-price">RM 1,300</div>
+                <a href="#waitlist" class="btn btn-outline">Join Waitlist</a>
+            </div>
+
+            <div class="product-card">
+                <img class="product-img" src="https://www.hammerminer.com/img/banner05.jpg" alt="Hammer DC04 Dogecoin Miner">
+                <div class="product-tag">New</div>
+                <h3>Hammer DC04</h3>
+                <div class="product-hashrate">210 MH/s</div>
+                <ul class="product-spec-list">
+                    <li><span class="spec-label">Algorithm</span><span class="spec-value">Scrypt (DOGE/LTC)</span></li>
+                    <li><span class="spec-label">Power</span><span class="spec-value">78W</span></li>
+                    <li><span class="spec-label">Connectivity</span><span class="spec-value">WiFi + Ethernet</span></li>
+                    <li><span class="spec-label">Noise</span><span class="spec-value">Silent</span></li>
+                    <li><span class="spec-label">Certification</span><span class="spec-value">CE &amp; FCC</span></li>
+                    <li><span class="spec-label">Electricity</span><span class="spec-value">~RM 19/mo</span></li>
+                </ul>
+                <div class="product-price">RM 1,870</div>
+                <a href="#waitlist" class="btn btn-outline">Join Waitlist</a>
+            </div>
+
+            <div class="product-card featured">
+                <img class="product-img" src="https://www.hammerminer.com/img/banner05.jpg" alt="Hammer DC06 Dogecoin Miner">
+                <div class="product-tag">Best Value</div>
+                <h3>Hammer DC06</h3>
+                <div class="product-hashrate">315 MH/s</div>
+                <ul class="product-spec-list">
+                    <li><span class="spec-label">Algorithm</span><span class="spec-value">Scrypt (DOGE/LTC)</span></li>
+                    <li><span class="spec-label">Power</span><span class="spec-value">90W</span></li>
+                    <li><span class="spec-label">Connectivity</span><span class="spec-value">WiFi + Ethernet</span></li>
+                    <li><span class="spec-label">Noise</span><span class="spec-value">Silent</span></li>
+                    <li><span class="spec-label">Certification</span><span class="spec-value">CE &amp; FCC</span></li>
+                    <li><span class="spec-label">Electricity</span><span class="spec-value">~RM 22/mo</span></li>
+                </ul>
+                <div class="product-price">RM 2,090</div>
+                <a href="#waitlist" class="btn btn-outline">Join Waitlist</a>
+            </div>
+
+            <div class="product-card">
+                <img class="product-img" src="https://www.hammerminer.com/img/banner05.jpg" alt="Hammer DC08 Dogecoin Miner">
+                <div class="product-tag">Max Power</div>
+                <h3>Hammer DC08</h3>
+                <div class="product-hashrate">420 MH/s</div>
+                <ul class="product-spec-list">
+                    <li><span class="spec-label">Algorithm</span><span class="spec-value">Scrypt (DOGE/LTC)</span></li>
+                    <li><span class="spec-label">Power</span><span class="spec-value">150W</span></li>
+                    <li><span class="spec-label">Connectivity</span><span class="spec-value">WiFi + Ethernet</span></li>
+                    <li><span class="spec-label">Noise</span><span class="spec-value">Silent</span></li>
+                    <li><span class="spec-label">Certification</span><span class="spec-value">CE &amp; FCC</span></li>
+                    <li><span class="spec-label">Electricity</span><span class="spec-value">~RM 36/mo</span></li>
+                </ul>
+                <div class="product-price">RM 2,830</div>
+                <a href="#waitlist" class="btn btn-outline">Join Waitlist</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Video Review -->
+<section class="video-section" id="review">
+    <div class="container">
+        <h2>See It In Action</h2>
+        <p class="section-sub">Independent review from a real miner. No fluff, just honest testing.</p>
+        <div class="video-wrapper">
+            <iframe
+                src="https://www.youtube.com/embed/QCOaOZmoUrk"
+                title="Hammer Miner Review"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<!-- Why KopiMiner -->
+<section class="why" id="why">
+    <div class="container">
+        <h2>Why Buy From KopiMiner?</h2>
+        <p class="section-sub">Buying mining hardware in Malaysia has always been a pain. We're fixing that.</p>
+
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-icon">&#128230;</div>
+                <h4>Ships to Your Door</h4>
+                <p>No customs hassle, no 3-week international shipping. We handle import and delivery. Straight to your doorstep in Malaysia.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">&#128172;</div>
+                <h4>Local Support</h4>
+                <p>WhatsApp and Telegram support in English, Bahasa Malaysia, and Chinese. Real people, not a ticket system overseas.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">&#128274;</div>
+                <h4>Warranty &amp; Returns</h4>
+                <p>Local warranty coverage. No shipping hardware back to China if something goes wrong.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">&#9989;</div>
+                <h4>100% Legal</h4>
+                <p>Home mining is fully legal in Malaysia. These miners use 38-150W &mdash; less than a ceiling fan. No permits needed.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">&#128179;</div>
+                <h4>Pay Your Way</h4>
+                <p>FPX, credit/debit card, bank transfer, or crypto (BTC, DOGE, USDT). We accept whatever's easiest for you.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">&#9889;</div>
+                <h4>5-Minute Setup</h4>
+                <p>Plug in, connect to WiFi, point to your pool. That's it. No command line, no Linux, no technical knowledge needed.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About / Credibility -->
+<section class="about" id="about">
+    <div class="container">
+        <div class="about-inner">
+            <div class="about-text">
+                <h2>About KopiMiner</h2>
+                <p>KopiMiner is a Malaysian-owned crypto mining hardware store. We're here to make home mining accessible to everyone in Southeast Asia &mdash; no confusing imports, no sketchy marketplace listings, no weeks of waiting.</p>
+                <p>We work directly with manufacturers to bring you certified, quality hardware at fair prices, backed by local support you can actually reach.</p>
+                <ul class="about-points">
+                    <li>Based in Malaysia, shipping locally</li>
+                    <li>Direct manufacturer partnerships</li>
+                    <li>Trilingual support: English, BM, Chinese</li>
+                    <li>CE &amp; FCC certified hardware only</li>
+                    <li>SSM registered business</li>
+                </ul>
+            </div>
+            <div class="about-stats">
+                <div class="proof-stat">
+                    <span class="proof-number">2,000+</span>
+                    <span class="proof-label">Units sold worldwide in 3 months (Hammer brand)</span>
+                </div>
+                <div class="proof-stat">
+                    <span class="proof-number">1st</span>
+                    <span class="proof-label">Dedicated home mining store in Southeast Asia</span>
+                </div>
+                <div class="proof-stat">
+                    <span class="proof-number">3</span>
+                    <span class="proof-label">Languages supported</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Getting Started / Learn -->
+<section class="learn" id="learn">
+    <div class="container">
+        <h2>New to Mining? Start Here.</h2>
+        <p class="section-sub">Everything you need to know in plain English. No jargon.</p>
+
+        <div class="learn-grid">
+            <div class="learn-card">
+                <div class="learn-step">1</div>
+                <h4>What is Dogecoin Mining?</h4>
+                <p>Mining is how new Dogecoin is created and transactions are verified. Your miner solves mathematical puzzles. When it solves one (finds a "block"), you earn 10,000 DOGE as a reward. Think of it as a digital lottery that runs every minute.</p>
+            </div>
+            <div class="learn-card">
+                <div class="learn-step">2</div>
+                <h4>Solo Mining vs Pool Mining</h4>
+                <p><strong>Solo mining:</strong> You mine alone. Low chance of winning, but you keep the entire 10,000 DOGE if you do. Like buying lottery.<br><br><strong>Pool mining (FPPS):</strong> You team up with thousands of other miners. You earn a small, steady amount every day based on your contribution. Like a salary. You can switch between them anytime.</p>
+            </div>
+            <div class="learn-card">
+                <div class="learn-step">3</div>
+                <h4>What Do You Need?</h4>
+                <p>Just three things: <strong>(1)</strong> A miner (that's what we sell), <strong>(2)</strong> a WiFi connection, and <strong>(3)</strong> a power outlet. That's it. The miner comes ready to go. No computer needed, no special software, no technical knowledge.</p>
+            </div>
+            <div class="learn-card">
+                <div class="learn-step">4</div>
+                <h4>How to Set Up</h4>
+                <p><strong>Step 1:</strong> Plug in the miner and connect to your WiFi.<br><strong>Step 2:</strong> Open the miner's web interface from your phone or laptop.<br><strong>Step 3:</strong> Enter your mining pool address (or solo mining settings).<br><strong>Step 4:</strong> Done. It mines 24/7 automatically. Check your earnings from your phone.</p>
+            </div>
+            <div class="learn-card">
+                <div class="learn-step">5</div>
+                <h4>Where Does the DOGE Go?</h4>
+                <p>You'll need a Dogecoin wallet. We recommend <strong>Luno</strong> (popular in Malaysia, easy to cash out to MYR) or <strong>Trust Wallet</strong> (if you want to hold). Your mined DOGE gets sent directly to your wallet address.</p>
+            </div>
+            <div class="learn-card">
+                <div class="learn-step">6</div>
+                <h4>Is It Worth It?</h4>
+                <p>That depends on your goal. For <strong>steady income</strong>, pool mining earns a small amount daily. For <strong>fun/lottery</strong>, solo mining is a chance at big rewards for pennies a day. Either way, the miner is yours forever &mdash; it works as long as the Dogecoin network exists.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+    <div class="container">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-list">
+            <details class="faq-item">
+                <summary>Is mining legal in Malaysia?</summary>
+                <p>Yes. Cryptocurrency mining is fully legal in Malaysia. The government crackdown you may have heard about targets illegal operations that steal electricity. Home mining with your own electricity is 100% legal and requires no permits.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>How much electricity does it use?</summary>
+                <p>Our miners use between 38W (DC02) and 150W (DC08). For context, a ceiling fan uses about 75W. At Malaysian residential rates (~RM 0.334/kWh), that's roughly RM 9 to RM 36 per month depending on the model.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>How do I pay?</summary>
+                <p>We accept FPX (online banking), credit/debit cards, bank transfer, and cryptocurrency (BTC, DOGE, USDT). Pay with whatever's easiest for you. All payments are processed securely.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>How hard is the setup?</summary>
+                <p>Extremely easy. Plug it in, connect to your WiFi through the web interface, enter your pool address or solo mining settings, and you're done. Takes about 5 minutes. No command line, no Linux, no technical knowledge needed.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>What's the difference between solo mining and pool mining?</summary>
+                <p><strong>Solo mining:</strong> You mine alone. The odds of finding a block are low, but if you do, you get the entire 10,000 DOGE reward. It's like a lottery that runs every minute.<br><br><strong>Pool mining (FPPS):</strong> You combine hashrate with other miners and earn a small, steady amount of DOGE every day based on your contribution. More predictable, smaller rewards. You can switch between the two anytime.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>What coins can I mine?</summary>
+                <p>These are Scrypt algorithm miners, which means you can mine Dogecoin (DOGE) and Litecoin (LTC). Through merged mining, you can actually mine both simultaneously.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Is it noisy?</summary>
+                <p>No. These miners are designed for home use. They run silently &mdash; you can put one on your desk or bookshelf. No loud fans, no industrial noise.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>When will I receive my miner?</summary>
+                <p>We're targeting April 2026 for our first shipment to Malaysia. Waitlist members get priority and early bird pricing.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Do I need to pay to join the waitlist?</summary>
+                <p>No. Joining the waitlist is completely free and non-binding. No payment is required until we're ready to ship. You can opt out anytime.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<!-- Waitlist -->
+<section class="waitlist" id="waitlist">
+    <div class="container">
+        <h2>Join the Waitlist</h2>
+        <p class="section-sub">Be the first to get a Dogecoin home miner in Malaysia. No payment required &mdash; we'll notify you when stock arrives. Early bird pricing for waitlist members.</p>
+
+        <form class="waitlist-form" id="waitlist-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="you@email.com" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="whatsapp">WhatsApp Number</label>
+                    <input type="tel" id="whatsapp" name="whatsapp" placeholder="+60 12-345 6789">
+                </div>
+                <div class="form-group">
+                    <label for="model">Interested Model</label>
+                    <select id="model" name="model">
+                        <option value="">Select a model</option>
+                        <option value="dc02">DC02 - 105 MH/s (RM 1,300)</option>
+                        <option value="dc04">DC04 - 210 MH/s (RM 1,870)</option>
+                        <option value="dc06">DC06 - 315 MH/s (RM 2,090)</option>
+                        <option value="dc08">DC08 - 420 MH/s (RM 2,830)</option>
+                        <option value="undecided">Not sure yet</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Join the Waitlist</button>
+            <p class="form-note">Free &amp; non-binding. We'll never spam you.</p>
+        </form>
+
+        <div class="waitlist-success" id="waitlist-success" style="display:none;">
+            <h3>You're on the list!</h3>
+            <p>We'll reach out when stock arrives. In the meantime, join our community:</p>
+            <div class="social-links">
+                <a href="#" class="btn btn-outline">WhatsApp Group</a>
+                <a href="#" class="btn btn-outline">Telegram Group</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="footer-brand">
+            <a href="#" class="logo">Kopi<span>Miner</span></a>
+            <p>Malaysia's home for crypto mining hardware.</p>
+        </div>
+        <div class="footer-links">
+            <a href="#products">Products</a>
+            <a href="#lottery">Lottery Calculator</a>
+            <a href="#learn">Getting Started</a>
+            <a href="#faq">FAQ</a>
+            <a href="#waitlist">Waitlist</a>
+        </div>
+        <div class="footer-contact">
+            <p>Questions? Reach us on</p>
+            <a href="#">WhatsApp</a> &middot; <a href="#">Telegram</a>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <p>Prices shown in MYR are approximate based on current exchange rates. Electricity costs based on TNB residential tariff (201-300 kWh tier at RM 0.334/kWh). Cryptocurrency mining involves risk. Past performance does not guarantee future results. Live data provided by CoinGecko &amp; Blockchair.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
